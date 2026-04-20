@@ -11,18 +11,19 @@ import java.util.UUID;
 public class UserService {
     private final UserRepository userRepository;
 
-    public UserService(UserRepository userRepository) {
-        this.userRepository = userRepository;
+
+
+    public User updateUser(String id, User request) {
+        User user = userRepository.findById(id).orElse(null);
+        if (user != null) {
+            existingUser.setName(request.getName());
+            existingUser.setNim(request.getNim());
+            return userRepository.save(user);
+        }
+        return null;
     }
 
-    public User addUser(User request) {
-        request.setId(UUID.randomUUID().toString());
-        return userRepository.save(request);
+    public void deleteUser(String id) {
+        userRepository.deleteById(id);
     }
-
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
-    }
-
-
 }
