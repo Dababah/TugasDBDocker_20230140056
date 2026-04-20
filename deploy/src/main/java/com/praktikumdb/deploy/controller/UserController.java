@@ -10,28 +10,17 @@ import java.util.List;
 @RequestMapping("/api/user")
 public class UserController {
 
-    private final UserService userService;
 
-    public UserController(UserService userService) {
-        this.userService = userService;
     }
 
-    @PostMapping
-    public String addUser(@RequestBody User request) {
-        userService.addUser(request);
-        return "user created successfully";
+    @GetMapping("/{id}")
+    public User getUserById(@PathVariable String id) {
+        return userService.getUserById(id);
     }
 
-    @GetMapping
-    public List<User> getAllUsers() {
-        return userService.getAllUsers();
+    @PutMapping("/{id}")
+    public String updateUser(@PathVariable String id, @RequestBody User request) {
+        userService.updateUser(id, request);
+        return "user updated successfully";
     }
-
-    @DeleteMapping("/{id}")
-    public String deleteUser(@PathVariable String id) {
-        userService.deleteUser(id);
-        return "user deleted successfully";
-    }
-
-
 }
